@@ -4,6 +4,12 @@ bundle:
 include:
   - resources/*.yml
 
+artifacts:
+  fmcg_wheel:
+    type: whl
+    build: uv build --wheel
+    path: .
+
 variables:
   catalog:
     description: Unity Catalog catalog that holds this project's schema
