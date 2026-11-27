@@ -1,0 +1,12 @@
+bundle:
+  name: fmcg_sales_lakehouse
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-861af44c-4902.cloud.databricks.com

@@ -1,0 +1,8 @@
+resources:
+  jobs:
+    smoke_test:
+      name: smoke-test
+      tasks:
+        - task_key: hello
+          notebook_task:
+            notebook_path: ../src/smoke_test.py
