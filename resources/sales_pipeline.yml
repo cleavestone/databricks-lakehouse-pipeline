@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    sales_pipeline:
+      name: sales-pipeline
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.sales.name}
+      serverless: true
+      libraries:
+        - glob:
+            include: ../src/pipelines/**
+      configuration:
+        landing_path: /Volumes/${var.catalog}/${resources.schemas.sales.name}/${resources.volumes.landing.name}
