@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    backfill_data:
+      name: backfill-sales-data
+      tasks:
+        - task_key: backfill
+          environment_key: default
+          python_wheel_task:
+            package_name: fmcg_sales_lakehouse
+            entry_point: generate
+            parameters:
+              - --output-dir
+              - /Volumes/${var.catalog}/${resources.schemas.sales.name}/${resources.volumes.landing.name}
+              - --days
+              - "14"
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "3"
+            dependencies:
+              - ../dist/*.whl
