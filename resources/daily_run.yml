@@ -1,7 +1,12 @@
 resources:
   jobs:
-    generate_data:
-      name: generate-sales-data
+    daily_run:
+      name: daily-sales-run
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: Africa/Nairobi
       tasks:
         - task_key: generate
           environment_key: default
@@ -11,6 +16,11 @@ resources:
             parameters:
               - --output-dir
               - /Volumes/${var.catalog}/${resources.schemas.sales.name}/${resources.volumes.landing.name}
+        - task_key: refresh_pipeline
+          depends_on:
+            - task_key: generate
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.sales_pipeline.id}
       environments:
         - environment_key: default
           spec:
