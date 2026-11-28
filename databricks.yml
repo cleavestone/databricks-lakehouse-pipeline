@@ -35,3 +35,11 @@ targets:
         level: CAN_MANAGE
       - group_name: admins
         level: CAN_MANAGE
+    resources:
+      schemas:
+        sales:
+          grants:
+            - principal: account users
+              privileges:
+                - USE_SCHEMA
+                - SELECT
