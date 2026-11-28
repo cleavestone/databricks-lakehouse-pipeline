@@ -2,12 +2,14 @@ from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
 RULES = {
+    "order_id_present": "order_id IS NOT NULL",
     "outlet_id_present": "outlet_id IS NOT NULL",
     "sku_present": "sku IS NOT NULL",
     "quantity_positive": "quantity IS NOT NULL AND quantity > 0",
     "unit_price_positive": "unit_price IS NOT NULL AND unit_price > 0",
     "order_ts_present": "order_ts IS NOT NULL",
 }
+
 IS_VALID = " AND ".join(f"({rule})" for rule in RULES.values())
 
 
