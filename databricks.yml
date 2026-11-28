@@ -21,3 +21,12 @@ targets:
     default: true
     workspace:
       host: https://dbc-861af44c-4902.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-861af44c-4902.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE
