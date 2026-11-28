@@ -14,6 +14,9 @@ variables:
   catalog:
     description: Unity Catalog catalog that holds this project's schema
     default: workspace
+  prod_sp_id:
+    description: Application ID of the service principal that deploys and runs prod
+    default: 37b015e1-c46a-4c5e-a474-03fdac9629a5
 
 targets:
   dev:
@@ -28,5 +31,7 @@ targets:
       host: https://dbc-861af44c-4902.cloud.databricks.com
       root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     permissions:
-      - user_name: ${workspace.current_user.userName}
+      - service_principal_name: ${var.prod_sp_id}
+        level: CAN_MANAGE
+      - group_name: admins
         level: CAN_MANAGE
